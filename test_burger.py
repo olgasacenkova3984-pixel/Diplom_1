@@ -5,8 +5,8 @@ from praktikum.burger import Burger
 class TestBurger:
 
     def test_initialization(self, burger):
-        assert burger.bun is None
-        assert len(burger.ingredients) == 0
+        assert (burger.bun is None and len(burger.ingredients) == 0), \
+           f"Ожидаем bun=None и пустой список ингредиентов, но получили: bun={burger.bun}, ingredients={burger.ingredients}"
 
     def test_set_buns(self, burger, mock_bun):
         burger.set_buns(mock_bun)
@@ -29,9 +29,7 @@ class TestBurger:
         burger.add_ingredient(ingredient_2)
         burger.add_ingredient(ingredient_3)
         burger.move_ingredient(0, 2)
-        assert burger.ingredients[0] == ingredient_2
-        assert burger.ingredients[1] == ingredient_3
-        assert burger.ingredients[2] == ingredient_1
+        assert burger.ingredients == [ingredient_2, ingredient_3, ingredient_1]
 
     def test_get_price(self, burger, mock_bun, mock_ingredient):
         burger.set_buns(mock_bun)
